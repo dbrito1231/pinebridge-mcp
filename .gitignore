@@ -36,3 +36,7 @@ __pycache__/
 Thumbs.db
 *.swp
 *~
+
+# Removed from repo by request
+SECURITY-REVIEW-*.md
+SCAN_PLAN.md

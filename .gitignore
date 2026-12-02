@@ -1,0 +1,38 @@
+# === Sensitive / local-only — NEVER commit ===
+# Config backups contain cleartext SSH host private keys, root password hash,
+# and Wi-Fi PSKs. Keep encrypted and out of the repo.
+backups/
+*.tar.gz
+
+# Key / cert material of any kind
+*_key
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Device secrets (if ever pulled locally)
+etc/mcpd/
+**/token
+
+# Throwaway probes / resolvers — not deliverables
+scratchpad/
+
+# === Network reconnaissance detail — excluded from remote (finding #3) ===
+# Contain real uplink SSID, BSSIDs/MACs, and internal IPs. Keep local only.
+REPORT.md
+scan-*.txt
+impl-log-*.txt
+
+# === Build artifacts ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# === OS / editor cruft ===
+.DS_Store
+Thumbs.db
+*.swp
+*~

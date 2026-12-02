@@ -20,9 +20,9 @@ verified; keep it that way.
   (little-endian, soft-float), BusyBox 1.33.1, kernel 5.4.154.
 - **Runtime:** Python **3.9.7**, **no pip, no compiler**, ~130–150 MB RAM free,
   **no swap**. Stdlib only — do not assume you can install anything.
-- **Addresses:** uplink `root@192.168.68.50` (interface `wlan2`, client of SSID
+- **Addresses:** uplink `root@<device-ip>` (interface `wlan2`, client of SSID
   `<redacted-SSID>`, in the `wan` zone which currently `input=ACCEPT`); management
-  `172.16.42.1` (`br-lan`, hosts the APs).
+  `<mgmt-ip>` (`br-lan`, hosts the APs).
 - **Radios:** `phy0` 2.4 GHz (host APs `wlan0`/`wlan0-1`), `phy1`
   (`wlan1`/`wlan1mon`), `phy2` (`wlan2` uplink client), `phy3` 5 GHz
   (`wlan3`/`wlan3mon`).
@@ -70,7 +70,7 @@ verified; keep it that way.
 ## Environment & tooling (operator PC is Windows)
 - **Use Git Bash (the Bash tool) for all `ssh`/`scp`, not PowerShell.** PowerShell
   5.1 mangles quoting, lacks `<` stdin redirection, and writes UTF-16. Run remote
-  scripts as: `ssh -o ConnectTimeout=10 root@192.168.68.50 'sh -s' < local.sh`.
+  scripts as: `ssh -o ConnectTimeout=10 root@<device-ip> 'sh -s' < local.sh`.
 - SSH is key-based and non-interactive already (keys `id_ed25519` / `shuffle-lab`).
 - **Gotcha:** in Git Bash the `python` on PATH is **Windows `python.exe`** — it
   cannot open MSYS-style paths like `/c/Users/...`. Pass it `C:\...` or `C:/...`, or
@@ -83,9 +83,9 @@ verified; keep it that way.
   `mcpd.key`, all mode 600). Listens `0.0.0.0:8443`.
 - **Endpoint:** `POST https://<host>:8443/mcp`, JSON-RPC 2.0 (`initialize`,
   `tools/list`, `tools/call`). TLS is **self-signed** (use `curl -k` / accept the
-  cert). Reachable on both `192.168.68.50` (uplink) and `172.16.42.1` (management).
+  cert). Reachable on both `<device-ip>` (uplink) and `<mgmt-ip>` (management).
 - **Auth:** every request needs `Authorization: Bearer <token>`. Get the token with
-  `ssh root@192.168.68.50 cat /etc/mcpd/token` — **do not echo it into shared
+  `ssh root@<device-ip> cat /etc/mcpd/token` — **do not echo it into shared
   output.** No/invalid token → 401.
 - **26 tools:** 4 info (`get_services`, `list_interfaces`, `list_radios`,
   `get_resources`), 4 job-mgmt (`job_list/status/output/stop`), 7 long-running
@@ -96,7 +96,7 @@ verified; keep it that way.
   **as root** — any authenticated caller has root code execution by design.
 - **Manage it:** `/etc/init.d/mcpd {status|restart|stop|start}`. After an edit to
   `mcp-server/mcpd.py`, redeploy with `scp mcp-server/mcpd.py
-  root@192.168.68.50:/usr/bin/mcpd && ssh root@192.168.68.50 /etc/init.d/mcpd
+  root@<device-ip>:/usr/bin/mcpd && ssh root@<device-ip> /etc/init.d/mcpd
   restart`, then re-run the smoke test. Allow >2 s after start before the first
   request (slow MIPS Python start).
 
@@ -115,18 +115,18 @@ verified; keep it that way.
 ## Commands cheat sheet
 ```bash
 # Read-only inventory snapshot (into the repo)
-ssh -o ConnectTimeout=10 root@192.168.68.50 'sh -s' < scan.sh > scan-$(date +%Y%m%d-%H%M%S).txt 2>&1
+ssh -o ConnectTimeout=10 root@<device-ip> 'sh -s' < scan.sh > scan-$(date +%Y%m%d-%H%M%S).txt 2>&1
 
 # MCP: list tools (token kept in a var, not echoed)
-T=$(ssh root@192.168.68.50 cat /etc/mcpd/token)
-curl -sk -X POST https://192.168.68.50:8443/mcp -H "Authorization: Bearer $T" \
+T=$(ssh root@<device-ip> cat /etc/mcpd/token)
+curl -sk -X POST https://<device-ip>:8443/mcp -H "Authorization: Bearer $T" \
   -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # Local server self-test
 python mcp-server/smoke_test.py
 
 # PineAP command surface (read-only)
-ssh root@192.168.68.50 /usr/bin/pineap help
+ssh root@<device-ip> /usr/bin/pineap help
 ```
 
 ## Conventions

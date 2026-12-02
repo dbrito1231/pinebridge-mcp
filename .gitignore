@@ -40,3 +40,6 @@ Thumbs.db
 # Removed from repo by request
 SECURITY-REVIEW-*.md
 SCAN_PLAN.md
+
+# wp- working docs excluded by request
+wp-*.md

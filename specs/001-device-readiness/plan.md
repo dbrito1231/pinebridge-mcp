@@ -15,12 +15,12 @@ the change set is delegated to a Sonnet subagent and independently reviewed
 - Python 3.9.7 present; **no pip, no compiler**.
 - Radios: `phy0` 2.4 GHz (host APs), `phy1` (`wlan1`/`wlan1mon`), `phy2`
   (`wlan2`, client uplink), `phy3` 5 GHz (`wlan3`/`wlan3mon`).
-- Networks: management `br-lan` 172.16.42.1; uplink `wlan2` = 192.168.68.50/22
+- Networks: management `br-lan` <mgmt-ip>; uplink `wlan2` = <device-ip>/22
   (client of SSID `<redacted-SSID>`), in the `wan` zone.
 
 ## Access method
 - OpenSSH from Windows (`ssh`, `scp`). Key-based, non-interactive.
-- Remote execution pattern: `ssh root@192.168.68.50 'sh -s' < local-script.sh`
+- Remote execution pattern: `ssh root@<device-ip> 'sh -s' < local-script.sh`
   (POSIX/BusyBox `sh`). Scripts are **streamed via stdin**, never written to the
   device. PowerShell is avoided for this (quoting/redirection/UTF-16 issues); Git
   Bash is used.

@@ -55,8 +55,8 @@ Each criterion is tagged `AC-<feature>.<n>` and is traceable to a task in
 - **Superseded** — replaced by a later spec (linked).
 
 ## Conventions
-- Device: Hak5 WiFi Pineapple Mark VII, `root@192.168.68.50` (uplink) /
-  `172.16.42.1` (management). OpenWrt 21.02.1, MIPS `mipsel_24kc`, Python 3.9.7.
+- Device: Hak5 WiFi Pineapple Mark VII, `root@<device-ip>` (uplink) /
+  `<mgmt-ip>` (management). OpenWrt 21.02.1, MIPS `mipsel_24kc`, Python 3.9.7.
 - Dates are absolute (ISO `YYYY-MM-DD`).
 - "The device" means the Pineapple; "the repo" means this directory on the
   operator's PC.

@@ -5,7 +5,7 @@
 > is wrong by definition and must be revised. Amendments require an explicit,
 > dated entry in the amendment log at the bottom of this file.
 
-**Project:** Make a Hak5 WiFi Pineapple Mark VII (`root@192.168.68.50`) safely
+**Project:** Make a Hak5 WiFi Pineapple Mark VII (`root@<device-ip>`) safely
 operable by AI agents — able to inventory the device, run the installed Wi-Fi
 tools, and read live device state — without destabilising it.
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Read-only inventory scan. Streamed over SSH, never stored on the target:
-#   ssh root@192.168.68.50 "sh -s" < scan.sh > scan-<timestamp>.txt
+#   ssh root@<device-ip> "sh -s" < scan.sh > scan-<timestamp>.txt
 #
 # Rules this script follows:
 #   - Only reads/lists. No file is created or changed on the target

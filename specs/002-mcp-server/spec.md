@@ -83,7 +83,7 @@ can operate, within an authenticated, encrypted, auditable boundary.
 
 ### R5 — Reachability on both networks
 - **AC-002.12** — The server shall be reachable over the management network
-  (`172.16.42.1`) and the uplink network (`192.168.68.50`) on its service port.
+  (`<mgmt-ip>`) and the uplink network (`<device-ip>`) on its service port.
 - **AC-002.13** — Where a firewall change is required to reach the uplink, the
   system shall make the **minimal, reversible** change and document how to revert
   it; where no change is required, it shall make none.
@@ -131,7 +131,7 @@ input); pineapd/APs untouched. Full matrix in
 
 ## 8. Open items / notes
 - **AC-002.12 caveat:** management-side reachability was confirmed by the server
-  binding and serving on `172.16.42.1`; not tested from a client actually joined to
+  binding and serving on `<mgmt-ip>`; not tested from a client actually joined to
   the management SSID (none available).
 - **Pre-existing exposure (out of scope):** the `wan` zone accepts all inbound
   traffic, so SSH/web-UI are also reachable on the uplink. `mcpd` is TLS+token
